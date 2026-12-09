@@ -1,0 +1,5 @@
+# Wiki 上架列表：source/_data/wiki.yml
+# Stellar 2.0.0 要求这里是「id 数组」，顺序即首页书架展示顺序。
+# 注意：文档站点上的 shelf: {分组: [id]} 写法属于更高版本的语法，
+# 在 2.0.0 中会报 wiki.shelf.includes is not a function，不要照抄。
+- oi-algorithms

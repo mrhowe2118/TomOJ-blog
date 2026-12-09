@@ -1,0 +1,25 @@
+# 信奥知识库：算法分类索引
+# 位置约定：source/_data/wiki/<id>.yml，id 与 source/wiki/<id>/ 目录同名
+# 字段手册：https://xaoxuu.com/wiki/stellar/guides/wiki/
+name: 信奥算法索引
+description: 按信奥知识体系整理的算法与知识点索引，用于快速定位题解与讲解
+route:
+  path: /wiki/oi-algorithms/
+navigation:
+  # tree 的键是目录分组，值是页面键（对应 markdown 文件名，省略 .md）
+  # 页面键必须对应真实存在的文件，否则链接 404
+  tree:
+    总览:
+      - index
+    基础算法:
+      - basic
+    搜索:
+      - search
+    动态规划:
+      - dp
+    数据结构:
+      - structure
+    图论:
+      - graph
+    数学:
+      - math

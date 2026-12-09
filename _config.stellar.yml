@@ -1,0 +1,143 @@
+# =============================================================================
+# Stellar v2 站点级配置覆盖（单源配置模式）
+# -----------------------------------------------------------------------------
+# 只写需要覆盖的字段，未写的部分继承主题默认值：
+#   node_modules/hexo-theme-stellar/_config.yml
+# 字段手册：https://xaoxuu.com/wiki/stellar/reference/theme/
+# 改完先校验：npx hexo stellar doctor
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 外观
+# -----------------------------------------------------------------------------
+appearance:
+  # 外观预设：card / glass / minimal / flat
+  preset: card
+  # 跟随系统的明暗切换
+  color_scheme: auto
+  colors:
+    primary: '#2b6cb0'
+  # 教学场景：中文无衬线 + 等宽代码字体
+  typography:
+    font_family:
+      body: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif'
+      code: '"JetBrains Mono", "Cascadia Code", "Consolas", monospace'
+
+# -----------------------------------------------------------------------------
+# 侧栏 Brand 与导航菜单
+# 注意：菜单数组会整体替换默认菜单，写了就是完整列表
+# -----------------------------------------------------------------------------
+leftbar:
+  default_state: expanded
+  brand:
+    name: Tom 信奥
+    tagline: 长沙 · 算法与教学
+    href: /
+    # Brand 内的搜索按钮，需 search.provider 非空
+    search: true
+  menu:
+    - id: home
+      title: 首页
+      icon: default:monitor
+      url: /
+    - id: post
+      title: 技术文章
+      icon: default:documents
+      # Stellar v2 的首页（/）本身就是文章列表，没有独立的 /blog/ 生成器；
+      # 全量文章索引由 Hexo 归档页 /archives/ 承担
+      url: /archives/
+    - id: wiki
+      title: 知识库
+      icon: default:notebook
+      url: /wiki/
+    - id: about
+      title: 关于我
+      icon: default:profile
+      url: /about/
+
+# -----------------------------------------------------------------------------
+# 文章
+# -----------------------------------------------------------------------------
+article:
+  # 默认排版风格：tech（技术/等宽优先）或 story（叙事/缩进）
+  style: tech
+  paragraph_indent: never
+  show_reading_time: true
+  listing:
+    show_tags: true
+
+# -----------------------------------------------------------------------------
+# 站内搜索（v2 内置本地搜索，构建时写出索引，无需额外 npm 包）
+# -----------------------------------------------------------------------------
+search:
+  provider: local
+  local:
+    scope: all
+    include_content: true
+    cache_ttl_seconds: 86400
+
+# -----------------------------------------------------------------------------
+# 功能开关
+# -----------------------------------------------------------------------------
+features:
+  # 数学公式：katex / mathjax / null
+  math:
+    provider: katex
+    katex:
+      # 默认 CDN 为 cdn.jsdelivr.net，国内访问不稳。
+      # 已实测 gcore.jsdelivr.net 上同一份文件的 sha384 完全一致，因此保留原哈希可直接替换。
+      css: https://gcore.jsdelivr.net/npm/katex@0.16.23/dist/katex.min.css
+      css_integrity: sha384-//SZkxyB7axjCAopkAL1E1rve+ZSPKapD89Lo/lLhcsXR+zOYl5z6zJZEFXil+q0
+
+# -----------------------------------------------------------------------------
+# 评论：Giscus
+# 前置条件（在 GitHub 上完成，缺一不可）：
+#   1. 仓库 Settings → General → Features 勾选 Discussions
+#   2. 安装 giscus App：https://github.com/apps/giscus，授权本仓库
+#   3. 到 https://giscus.app/zh-CN 填入仓库，复制生成的 data-category-id，
+#      替换下面的 REPLACE_WITH_GISCUS_CATEGORY_ID
+# data-category 默认 General；若你在 Discussions 里新建了分类，改成对应名称
+# -----------------------------------------------------------------------------
+comments:
+  provider: giscus
+  title: 参与讨论
+  giscus:
+    data-repo: mrhowe2118/TomOJ-blog
+    data-repo-id: R_kgDOWNC89Q
+    data-category: General
+    data-category-id: REPLACE_WITH_GISCUS_CATEGORY_ID
+    data-mapping: pathname
+
+# -----------------------------------------------------------------------------
+# 各页面类型的默认设置
+# active_menu 必须对应上面 leftbar.menu 里存在的 id；null 表示不高亮任何菜单
+# -----------------------------------------------------------------------------
+profiles:
+  home:
+    active_menu: home
+  blog_index:
+    active_menu: post
+  post:
+    active_menu: post
+    rightbar:
+      widgets: [toc]
+  topic:
+    active_menu: post
+  author:
+    active_menu: post
+  page:
+    active_menu: about
+  error:
+    active_menu: null
+
+# -----------------------------------------------------------------------------
+# 页脚
+# -----------------------------------------------------------------------------
+footer:
+  content: '© 2026 Tom 信奥 · 用算法解释世界'
+  sitemap:
+    - title: 站点
+      items:
+        - '[技术文章](/archives/)'
+        - '[知识库](/wiki/)'
+        - '[关于我](/about/)'
