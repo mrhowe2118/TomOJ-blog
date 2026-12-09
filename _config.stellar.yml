@@ -88,10 +88,10 @@ features:
   math:
     provider: katex
     katex:
-      # 主题默认 CDN 为 cdn.jsdelivr.net，国内访问不稳，换成 gcore 镜像。
-      # 已实测同一份文件的 sha384 与主题内置哈希完全一致，因此可直接沿用原哈希。
-      css: https://gcore.jsdelivr.net/npm/katex@0.16.23/dist/katex.min.css
-      css_integrity: sha384-//SZkxyB7axjCAopkAL1E1rve+ZSPKapD89Lo/lLhcsXR+zOYl5z6zJZEFXil+q0
+      # 版本须与 package.json 里的 katex 依赖一致（当前 0.16.47），否则间距/括号尺寸可能不匹配。
+      # CDN 用 gcore 镜像，css_integrity 为实测该文件的 sha384。
+      css: https://gcore.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css
+      css_integrity: sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA
 
 # -----------------------------------------------------------------------------
 # 评论：Giscus
