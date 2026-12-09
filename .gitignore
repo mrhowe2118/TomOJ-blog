@@ -6,3 +6,5 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
+# 主题生成时写入的图片元数据缓存，不应入库
+source/_data/caches/
