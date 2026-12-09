@@ -81,11 +81,15 @@ search:
 # -----------------------------------------------------------------------------
 features:
   # 数学公式：katex / mathjax / null
+  # 关键：Stellar 2.0.0 的 katex 是「服务端渲染」模式，主题只负责注入 KaTeX 的 CSS，
+  # 转换工作由 _config.yml 里的 markdown 插件 @renbaoshuo/markdown-it-katex 在构建时完成。
+  # （mathjax 那条路的客户端扩展只在出现 .has-jax / script[type=math/tex] 时才激活，
+  #   纯文本 $...$ 不会触发它，所以必须由渲染器先生成标记。）
   math:
     provider: katex
     katex:
-      # 默认 CDN 为 cdn.jsdelivr.net，国内访问不稳。
-      # 已实测 gcore.jsdelivr.net 上同一份文件的 sha384 完全一致，因此保留原哈希可直接替换。
+      # 主题默认 CDN 为 cdn.jsdelivr.net，国内访问不稳，换成 gcore 镜像。
+      # 已实测同一份文件的 sha384 与主题内置哈希完全一致，因此可直接沿用原哈希。
       css: https://gcore.jsdelivr.net/npm/katex@0.16.23/dist/katex.min.css
       css_integrity: sha384-//SZkxyB7axjCAopkAL1E1rve+ZSPKapD89Lo/lLhcsXR+zOYl5z6zJZEFXil+q0
 

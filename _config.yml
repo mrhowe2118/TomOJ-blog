@@ -57,6 +57,20 @@ prismjs:
   line_number: true
   tab_replace: ''
 
+# Markdown-it（替换 marked，用于服务端渲染 $...$ / $$...$$ 为 KaTeX）
+## html: true 必须开启，Stellar 的 {% note %} / {% tabs %} 等标签输出的是原始 HTML
+## 插件名写成 npm 包名，由 hexo-renderer-markdown-it 自行 require
+markdown:
+  preset: 'default'
+  render:
+    html: true
+    xhtmlOut: false
+    breaks: false
+    linkify: true
+    typographer: false
+  plugins:
+    - '@renbaoshuo/markdown-it-katex'
+
 # Home page setting
 # path: Root path for your blogs index page. (default = '')
 # per_page: Posts displayed per page. (0 = disable pagination)
