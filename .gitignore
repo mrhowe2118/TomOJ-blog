@@ -8,3 +8,5 @@ public/
 _multiconfig.yml
 # 主题生成时写入的图片元数据缓存，不应入库
 source/_data/caches/
+# 本地工作区数据（不含任何站点内容）
+.workbuddy/
