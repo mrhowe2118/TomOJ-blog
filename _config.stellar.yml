@@ -99,16 +99,16 @@ features:
 # data-category 默认 General；若你在 Discussions 里新建了分类，改成对应名称
 # -----------------------------------------------------------------------------
 comments:
-  # 现在为 null：Giscus 的三项前置条件尚未完成，开着会在每篇文章显示错误框。
-  # 完成下面三步后，把 null 改成 giscus 即可，其余字段无需改动。
-  provider: null
+  provider: giscus
   title: 参与讨论
   giscus:
     data-repo: mrhowe2118/TomOJ-blog
     data-repo-id: R_kgDOWNC89Q
     data-category: General
-    data-category-id: REPLACE_WITH_GISCUS_CATEGORY_ID
+    data-category-id: DIC_kwDOWNC89c4DNEYu
     data-mapping: pathname
+    # 与 giscus.app 生成脚本保持一致：输入框在下方
+    data-input-position: bottom
 
 # -----------------------------------------------------------------------------
 # 各页面类型的默认设置
