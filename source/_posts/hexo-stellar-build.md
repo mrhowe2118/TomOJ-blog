@@ -10,6 +10,8 @@ permalink: posts/hexo-stellar-build/
 
 <!-- more -->
 
+> 前置阅读：[《Hexo 8 入门：从零到一篇上线文章》](/posts/hexo8-quickstart/)——还没把站点跑起来的，先看那篇。
+
 ## 一、先看版本，这一条能省掉一半麻烦
 
 | 组件 | 本文版本 | 硬性约束 |
@@ -297,3 +299,5 @@ hexo.extend.filter.register('after_post_render', function (data) {
 完整配置和目录结构在仓库里：<https://github.com/mrhowe2118/TomOJ-blog>
 
 {% note 环境是会更新的 本文所有结论对应 Hexo 8.1.2 + Stellar 2.0.0。主题升级后，先去 `node_modules/hexo-theme-stellar/_config.yml` 比对字段，再跑 `npx hexo stellar doctor`，比对着本文改要快。 color:blue %}
+
+> 版本核实：2026-12-10 · Hexo 8.1.2 / Stellar 2.0.0 / Node 22
