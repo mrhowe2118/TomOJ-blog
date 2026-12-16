@@ -11,6 +11,8 @@ navigation:
   tree:
     总览:
       - index
+    语言入门:
+      - syntax
     基础算法:
       - basic
     搜索:
@@ -21,5 +23,7 @@ navigation:
       - structure
     图论:
       - graph
+    字符串:
+      - string
     数学:
       - math
