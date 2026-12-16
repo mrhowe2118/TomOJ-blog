@@ -18,13 +18,13 @@ title: 数学
 
 ## 关键公式
 
-线性筛的核心思想：每个合数只被它**最小的质因子**筛掉一次，因此总复杂度是线性的。
+线性筛的核心是**每个合数只被标记一次**：设 $\operatorname{spf}(x)$ 为 $x$ 的最小质因子，则合数 $x$ 只在 $i = x / \operatorname{spf}(x)$、$p = \operatorname{spf}(x)$ 时被标记。于是总标记次数等于 $2 \sim n$ 中合数的个数，不超过 $n$，故复杂度为 $O(n)$：
 
-$$n = \sum_{p \le n} 1 \cdot \left\lfloor \frac{n}{p} \right\rfloor \text{ 仅在 } p \text{ 为最小质因子时计一次}$$
+$$\sum_{\substack{x \le n \\ x \text{ 为合数}}} 1 \;=\; n - 1 - \pi(n) \;<\; n$$
 
-模意义下求 $a/b$，需要 $b$ 与模数互质：
+模意义下求 $a / b$（$p$ 为质数）：
 
-$$\frac{a}{b} \bmod p = a \cdot b^{-1} \bmod p, \quad b^{-1} \equiv b^{p-2} \pmod p \ (p \text{ 为质数})$$
+$$\frac{a}{b} \bmod p \;=\; a \cdot b^{-1} \bmod p, \qquad b^{-1} \equiv b^{p-2} \pmod p$$
 
 ## 常见坑
 
