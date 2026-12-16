@@ -232,41 +232,7 @@ comments:
 
 ## 八、部署：build 成功但 deploy 失败，只差一个开关
 
-工作流按 Hexo 官方那套写就行，关键四点：Node 22、`npm ci`、上传 `./public`、`pages` + `id-token` 权限。
-
-```yaml
-name: Pages
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
+工作流本身是 Hexo 官方那套，完整 YAML 现在只在[《Hexo 8 入门》第 8 节](/posts/hexo8-quickstart/)维护一份（带 `concurrency` 段），两个 job 与权限声明都齐，直接抄即可。这里只记关键四点：Node 22、`npm ci`、上传 `./public`、`pages` + `id-token` 权限——以及第一次跑必踩的一脚：
 
 第一次跑，build 六个步骤全绿，deploy 一步失败。原因是**仓库还没启用 Pages**。去 Settings → Pages，把 Source 设成 **GitHub Actions**（不是 Deploy from a branch），重跑即可。
 

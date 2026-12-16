@@ -192,6 +192,8 @@ theme: <主题名>
 
 主题的配置分两种：老式主题让你直接改 `themes/<主题>/_config.yml`（升级会被覆盖），新式主题在站点根目录放一个 `_config.<主题名>.yml` 做覆盖。装完先看主题自己的 README。
 
+{% note 换&nbsp;Stellar&nbsp;2&nbsp;前先确认&nbsp;Node 第 0 步说的是 Hexo 8 的底线（Node ≥ 20.19），但 Stellar 2 主题的 `engines` 要求 `node >= 22`——Node 20 装它直接报 `EBADENGINE`。先 `node -v` 看一眼，不到 22 就先升级，再去装主题。 color:orange %}
+
 ## 8. 发布到 GitHub Pages
 
 这是唯一需要动 GitHub 设置的一步，分三个动作。
@@ -292,11 +294,11 @@ jobs:
 | `npx: command not found` | Node 没装或终端没重开 | 装 Node 后重开终端 |
 | 页面样式全丢、图片 404 | `url` / `root` 配错 | 见 8.2 |
 | `npm ci` 失败 | 没提交 `package-lock.json` | 本地 `npm install` 后提交 |
-| 换主题后样式错乱 | 没清缓存 | `npx hexo clean` |
 | 文章不显示 | 文件名以 `_` 开头或放进了 `_drafts` | 检查是否在 `source/_posts/` |
-| build 绿 deploy 红 | Pages Source 未设为 GitHub Actions | 见第 8 步 |
 
-一个通用习惯：**改完配置先 `npx hexo clean`，再 `npx hexo server`**。百分之八十的"改了没生效"都是缓存。
+一个通用习惯：**改完配置先 `npx hexo clean`，再 `npx hexo server`**。百分之八十的"改了没生效"都是缓存，换主题后样式错乱也属这一条。
+
+`EBADENGINE`、公式显示成 `$...$`、Wiki 404、评论框报错这类换主题之后才会遇到的坑，统一列在[《Hexo 8 + Stellar 2 + GitHub Pages 建站实录》](/posts/hexo-stellar-build/)的排查清单里。
 
 ## 10. 接下来去哪
 
