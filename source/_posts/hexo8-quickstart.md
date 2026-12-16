@@ -2,7 +2,7 @@
 title: Hexo 8 入门：从零到一篇上线文章
 date: 2026-12-10 23:00:00
 categories: [技术]
-tags: [Hexo, 教程, GitHub Pages]
+tags: [Hexo, Stellar, GitHub-Pages, 建站]
 permalink: posts/hexo8-quickstart/
 ---
 
@@ -14,7 +14,7 @@ permalink: posts/hexo8-quickstart/
 
 | 需要 | 检查命令 | 期望 |
 | --- | --- | --- |
-| Node.js | `node -v` | `v18` 以上都行，推荐 22 |
+| Node.js | `node -v` | Hexo 8 需 **≥ 20.19**；配 Stellar 2 主题必须 **≥ 22**（推荐直接装 22 LTS） |
 | npm | `npm -v` | 有版本号即可 |
 | Git | `git --version` | 有版本号即可 |
 
@@ -29,6 +29,8 @@ npm install
 ```
 
 `npx` 会自动下载 Hexo 的命令行工具，`init` 会创建目录并装好基础依赖。看到 `INFO  Start processing` 之类输出就是在装了，装完终端回到提示符。
+
+注意：`hexo-cli init` 生成的 `package.json` 里是 `"hexo": "^7.0.0"`。如果你打算用后面的 Stellar 2 主题，装完先补一刀：`npm install hexo@^8 --save`。
 
 {% note 验收 node -v 不过就别往下走 这一步最常见的卡点是 Node 没装好或没重开终端。`npx: command not found` 基本都是这个原因，不是网络问题。 color:orange %}
 

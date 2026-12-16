@@ -2,7 +2,7 @@
 title: Hexo 8 + Stellar 2 + GitHub Pages 建站实录：v1 教程全部失效之后
 date: 2026-12-10 22:40:00
 categories: [技术]
-tags: [Hexo, Stellar, GitHub Pages, 博客搭建]
+tags: [Hexo, Stellar, GitHub-Pages, 建站]
 permalink: posts/hexo-stellar-build/
 ---
 
