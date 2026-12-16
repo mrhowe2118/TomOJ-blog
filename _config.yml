@@ -16,7 +16,7 @@ timezone: Asia/Shanghai
 ## 若改为用户站点（仓库名 <用户名>.github.io），则 url 为 https://<用户名>.github.io，root 保持 /
 url: https://mrhowe2118.github.io/TomOJ-blog
 root: /TomOJ-blog/
-permalink: :year/:month/:day/:title/
+permalink: posts/:title/
 permalink_defaults:
 pretty_urls:
   trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
